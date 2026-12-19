@@ -1,0 +1,33 @@
+// atto-mesh: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace mesh;
+
+// Positive: a route is established before use. Traffic flows only over
+// a known, verified route — never optimistically.
+pub fnc route_established(int verified) -> bool {
+  return verified == 1;
+}
+
+// Negative: a stale route is invalidated. When a link fails, routes
+// through it are dropped, not retried into the void.
+pub fnc stale_route_dropped(int link_failed) -> bool {
+  return link_failed == 1;
+}
+
+// Positive: peer discovery is bidirectional. Both sides learn of the
+// peer; a one-way view is not a mesh link.
+pub fnc bidirectional(int both_sides_know) -> bool {
+  return both_sides_know == 1;
+}
+
+// Negative: a loop is not forwarded forever. A message with a bounded
+// hop budget dies at the budget, never cycles.
+pub fnc hop_budget(int hops, int budget) -> bool {
+  return hops <= budget;
+}
